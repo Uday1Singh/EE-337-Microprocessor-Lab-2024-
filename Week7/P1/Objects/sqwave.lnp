@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\lab6_1.obj" 
+TO ".\Objects\sqwave" 
+PRINT(".\Listings\sqwave.m51") RAMSIZE(256) 

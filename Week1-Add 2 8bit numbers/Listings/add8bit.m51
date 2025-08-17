@@ -1,0 +1,50 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    01/15/2024  12:59:41  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\add8bit.obj TO .\Objects\add8bit PRINT (.\Listings\add8bit.m51) RAMSIZE (256)
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\add8bit.obj (ADD8BIT)
+
+
+LINK MAP OF MODULE:  .\Objects\add8bit (ADD8BIT)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     010CH     ABSOLUTE     
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\add8bit (ADD8BIT)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ADD8BIT
+  C:0104H         SYMBOL        ADD8
+  C:0102H         SYMBOL        HERE
+  C:0100H         SYMBOL        MAIN
+  C:0000H         LINE#         9
+  C:0100H         LINE#         14
+  C:0102H         LINE#         16
+  C:0104H         LINE#         19
+  C:0106H         LINE#         20
+  C:0108H         LINE#         21
+  C:0109H         LINE#         22
+  C:010BH         LINE#         23
+  -------         ENDMOD        ADD8BIT
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 000FH BYTE ( 0%) *
+******************************************************************************
+
+Program Size: data=8.0 xdata=0 code=268
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

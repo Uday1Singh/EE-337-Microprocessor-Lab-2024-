@@ -1,0 +1,68 @@
+A51 MACRO ASSEMBLER  LAB2                                                                 01/22/2024 15:15:34 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\lab2.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE lab2.a51 SET(SMALL) DEBUG PRINT(.\Listings\lab2.lst) OBJECT(.\Objects\l
+                      ab2.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020100            3     LJMP MAIN
+0100                   4     ORG 100H
+0100                   5     MAIN:
+0100 3130              6     CALL MAX
+0102 80FE              7     HERE: SJMP HERE
+0130                   8     ORG 130H
+                       9     
+0130                  10     MAX:
+                      11     
+                      12     
+0130 7807             13     MOV R0, #07
+0132 7960             14             MOV R1, #060H
+0134 E7               15             MOV A, @R1
+0135 FA               16             MOV R2, A 
+                      17             
+0136                  18             LOOP:   
+0136 09               19                     INC R1
+0137 97               20                     SUBB A, @R1
+                      21                     
+0138 4003             22                     JC LARGER_FOUND
+013A EA               23                     MOV A, R2
+013B 8005             24                     JMP NXT
+                      25     
+013D                  26             LARGER_FOUND:
+013D E7               27                     MOV A, @R1
+013E FA               28                     MOV R2,A
+013F C3               29                     CLR C
+0140 8000             30                     JMP NXT
+                      31                     
+0142                  32             NXT:
+0142 D8F2             33                     DJNZ R0, LOOP
+                      34                     
+0144 8A70             35             MOV 70H, R2
+                      36     
+0146 22               37     RET
+                      38     END
+A51 MACRO ASSEMBLER  LAB2                                                                 01/22/2024 15:15:34 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+HERE . . . . . . .  C ADDR   0102H   A   
+LARGER_FOUND . . .  C ADDR   013DH   A   
+LOOP . . . . . . .  C ADDR   0136H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+MAX. . . . . . . .  C ADDR   0130H   A   
+NXT. . . . . . . .  C ADDR   0142H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

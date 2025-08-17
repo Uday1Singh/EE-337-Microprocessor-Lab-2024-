@@ -1,0 +1,83 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    01/29/2024  01:15:43  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\part1.obj TO .\Objects\w4 PRINT (.\Listings\w4.m51) RAMSIZE (256)
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\part1.obj (PART1)
+
+
+LINK MAP OF MODULE:  .\Objects\w4 (PART1)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0165H     ABSOLUTE     
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\w4 (PART1)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        PART1
+  C:0156H         SYMBOL        ADD16
+  D:00F0H         SYMBOL        B
+  C:0102H         SYMBOL        HERE
+  C:015FH         SYMBOL        JUMP
+  C:0130H         SYMBOL        MAC
+  C:0100H         SYMBOL        MAIN
+  C:0000H         LINE#         3
+  C:0100H         LINE#         6
+  C:0102H         LINE#         7
+  C:0130H         LINE#         13
+  C:0132H         LINE#         14
+  C:0134H         LINE#         15
+  C:0137H         LINE#         16
+  C:0138H         LINE#         17
+  C:013AH         LINE#         18
+  C:013BH         LINE#         20
+  C:013DH         LINE#         21
+  C:0140H         LINE#         22
+  C:0141H         LINE#         23
+  C:0143H         LINE#         24
+  C:0144H         LINE#         26
+  C:0146H         LINE#         28
+  C:0148H         LINE#         29
+  C:014BH         LINE#         30
+  C:014CH         LINE#         31
+  C:014EH         LINE#         32
+  C:014FH         LINE#         33
+  C:0151H         LINE#         34
+  C:0153H         LINE#         37
+  C:0155H         LINE#         39
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  01/29/2024  01:15:43  PAGE 2
+
+
+  C:0156H         LINE#         45
+  C:0157H         LINE#         46
+  C:0158H         LINE#         47
+  C:015AH         LINE#         48
+  C:015BH         LINE#         49
+  C:015CH         LINE#         50
+  C:015EH         LINE#         51
+  C:015FH         LINE#         52
+  C:0161H         LINE#         53
+  C:0163H         LINE#         54
+  C:0164H         LINE#         55
+  -------         ENDMOD        PART1
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 003CH BYTE ( 2%) *
+******************************************************************************
+
+Program Size: data=8.0 xdata=0 code=357
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

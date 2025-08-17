@@ -1,0 +1,52 @@
+A51 MACRO ASSEMBLER  ADD8BIT                                                              01/08/2024 17:37:36 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\add8bit.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE add8bit.a51 SET(SMALL) DEBUG PRINT(.\Listings\add8bit.lst) OBJECT(.\Obj
+                      ects\add8bit.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+                       2     
+                       3     
+                       4     
+                       5     
+                       6     
+                       7     
+0000                   8     ORG 0H
+0000 020100            9     LJMP MAIN
+0100                  10     ORG 100H
+                      11             
+0100                  12     MAIN:
+                      13     
+0100 3104             14     ACALL ADD8
+                      15     
+0102 80FE             16     HERE: SJMP HERE
+                      17     
+0104                  18     ADD8:
+0104 E530             19     MOV A,30H  
+0106 A931             20     MOV R1,31H 
+0108 29               21     ADD A,R1  
+0109 F533             22     MOV 33H,A
+010B 22               23     RET
+                      24     
+                      25     END
+A51 MACRO ASSEMBLER  ADD8BIT                                                              01/08/2024 17:37:36 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+ADD8 . . . . . . .  C ADDR   0104H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

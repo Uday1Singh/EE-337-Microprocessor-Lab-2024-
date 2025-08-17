@@ -1,0 +1,56 @@
+A51 MACRO ASSEMBLER  LAB2                                                                 01/22/2024 14:04:23 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\lab2.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE lab2.a51 SET(SMALL) DEBUG PRINT(.\Listings\lab2.lst) OBJECT(.\Objects\l
+                      ab2.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020100            3     LJMP MAIN
+0100                   4     ORG 100H
+0100                   5     MAIN:
+0100 3130              6     CALL ADD16
+0102 80FE              7     HERE: SJMP HERE
+0130                   8     ORG 130H
+                       9     
+0130                  10     ADD16:
+                      11     
+0130 A970             12     MOV R1,70H  
+0132 AA71             13     MOV R2,71H 
+0134 AB72             14     MOV R3,72H 
+0136 AC73             15     MOV R4,73H 
+0138 7E00             16     MOV R6,#00H  
+013A EA               17     MOV A,R2
+013B 2C               18     ADD A,R4
+013C F576             19     MOV 76H,A
+013E E9               20     MOV A,R1
+013F 3B               21     ADDC A,R3
+0140 5001             22     JNC JUMP  
+0142 0E               23     INC R6
+0143 F575             24     JUMP: MOV 75H,A
+0145 8E74             25     MOV 74H,R6
+                      26     
+0147 22               27     RET
+                      28     END
+A51 MACRO ASSEMBLER  LAB2                                                                 01/22/2024 14:04:23 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+ADD16. . . . . . .  C ADDR   0130H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+JUMP . . . . . . .  C ADDR   0143H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

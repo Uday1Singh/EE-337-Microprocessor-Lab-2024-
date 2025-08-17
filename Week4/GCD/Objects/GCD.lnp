@@ -1,0 +1,3 @@
+".\Objects\gcd.obj" 
+TO ".\Objects\GCD" 
+PRINT(".\Listings\GCD.m51") RAMSIZE(256) 

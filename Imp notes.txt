@@ -1,0 +1,38 @@
+1. load timer = negative of that value 
+			OR
+		FFFFH - value + 1
+
+2. TCON is bit addressable
+3. TMOD is not bit addressable
+
+4. TMOD = GATE|C/Tbar|M1|M0 | GATE|C/Tbar|M1|M0
+	       (timer1)          (timer0)
+
+5. TCON = TF1|TR1|TF0|TR0|IE1|IT1|IE0|IT0
+	 IE0/1 are external interrupt bits
+
+To enable Interrupt use IE(Interrupt Enable)
+
+6. IE = EA|-|-|ES|ET1|EX1|ET0|EX0
+
+7. Interrupt number-(for embedded C coding)
+EX1=2
+ET1=3
+EX0=0
+ET0=1
+ES=4		 
+
+8. pin3.0 = RxD (pin10)
+   pin3.1 = TxD (pin11)
+
+9. SCON - Bit Addressable Reg
+   SMOD bit(bit7) in PCON. Serial baud modify bit. Set to 1 by program to double baud rate using timer 1 for modes 1, 2, and 3. Cleared to 0 by program to use timer 1 baud rate.
+
+10. Bit Rate = Baud Rate * No. of Bits per Symbol
+
+11. Baud Rate=Number of Symbols transfer per sec(no ofsymbols = no oflevels)	
+12. baud_rate: n=256-62500/baud_rate SMOD=0 32x synchronizer
+               n=256-125000/baud_rate SMOD=1 16x synchronizer TH
+
+
+			

@@ -1,0 +1,68 @@
+A51 MACRO ASSEMBLER  MIDSEM                                                               02/10/2024 09:15:45 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\midsem.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE midsem.a51 SET(SMALL) DEBUG PRINT(.\Listings\midsem.lst) OBJECT(.\Objec
+                      ts\midsem.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+                       4             
+0100                   5     MAIN:
+0100 C290              6     CLR P1.0
+0102 3115              7     ACALL DELAY_08S
+0104 D290              8     SETB P1.0
+0106 310A              9     ACALL DELAY_12S
+0108 80F6             10     SJMP MAIN
+                      11     
+010A                  12     DELAY_12S:
+010A C000             13     push 00h
+010C 7806             14     mov r0, #6
+010E 3120             15     h3: acall delay_200us
+0110 D8FC             16     djnz r0, h3
+0112 D000             17     pop 00h
+0114 22               18     ret
+                      19     
+0115                  20     DELAY_08S:
+0115 C000             21     push 00h
+0117 7804             22     mov r0, #4
+0119 3120             23     h2: acall delay_200us
+011B D8FC             24     djnz r0, h2
+011D D000             25     pop 00h
+011F 22               26     ret
+                      27     
+0120                  28     delay_200us:
+0120 C000             29     push 00h
+0122 78C3             30     mov r0, #195
+0124 D8FE             31     h1: djnz r0, h1
+0126 D000             32     pop 00h
+0128 22               33     ret
+                      34     
+                      35     
+                      36     END
+A51 MACRO ASSEMBLER  MIDSEM                                                               02/10/2024 09:15:45 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY_08S. . . . .  C ADDR   0115H   A   
+DELAY_12S. . . . .  C ADDR   010AH   A   
+DELAY_200US. . . .  C ADDR   0120H   A   
+H1 . . . . . . . .  C ADDR   0124H   A   
+H2 . . . . . . . .  C ADDR   0119H   A   
+H3 . . . . . . . .  C ADDR   010EH   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

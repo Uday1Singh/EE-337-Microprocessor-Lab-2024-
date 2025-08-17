@@ -1,0 +1,209 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              03/27/2024 18:39:30 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <at89c5131.h>
+   2          #include "lcd.h"  // Header file with LCD interfacing functions
+   3          #include "serial.h" // Header file with UART interfacing functions
+   4          
+   5          sbit LED = P1 ^ 7;
+   6          sbit LED6 = P1 ^ 6;
+   7          sbit LED5 = P1 ^ 5;
+   8          sbit LED4 = P1 ^ 4;
+   9          
+  10          char amt_s[6] = {0, 0, 0, 0, 0, '\0'};
+  11          char bal1_s[6] = {0, 0, 0, 0, 0, '\0'};
+  12          char bal2_s[6] = {0, 0, 0, 0, 0, '\0'};
+  13          char fiveh_s[6] = {0, 0, 0, 0, 0, '\0'};
+  14          char oneh_s[6] = {0, 0, 0, 0, 0, '\0'};
+  15          
+  16          // Main function
+  17          void main(void)
+  18          {
+  19   1        unsigned char ch = 0;
+  20   1        unsigned char acc_no = 0;
+  21   1        unsigned char d1 = 0;
+  22   1        unsigned char d2 = 0;
+  23   1        int amt;
+  24   1        int bal1 = 10000;
+  25   1        int bal2 = 10000;
+  26   1        int fiveh = 0;
+  27   1        int oneh = 0;
+  28   1      
+  29   1        // Initialize port P1 for output from P1.7-P1.4
+  30   1        P1 = 0x0F;
+  31   1      
+  32   1        // Call initialization functions
+  33   1        lcd_init();
+  34   1        uart_init();
+  35   1      
+  36   1      initial_state:
+  37   1        // These strings will be printed in terminal software
+  38   1        transmit_string("Press A for Account display and W for withdrawing cash\r\n");
+  39   1      
+  40   1        while (1)
+  41   1        {
+  42   2          // Receive a character
+  43   2          ch = receive_char();
+  44   2      
+  45   2          // Decide which test function to run based on character sent
+  46   2          // Displays the string on the terminal software
+  47   2      
+  48   2          if (ch == 'a' || ch == 'A')
+  49   2          {
+  50   3            transmit_string("Hello, Please enter Account Number\r\n");
+  51   3            acc_no = receive_char();
+  52   3      
+  53   3            if (acc_no == '1')
+  54   3            {
+C51 COMPILER V9.60.7.0   MAIN                                                              03/27/2024 18:39:30 PAGE 2   
+
+  55   4              int_to_string(bal1, bal1_s);
+  56   4              transmit_string("Account Holder: Steven\r\n");
+  57   4              transmit_string("Account Balance: ");
+  58   4              transmit_string(bal1_s);
+  59   4              transmit_string("\r\n");
+  60   4            }
+  61   3            else if (acc_no == '2')
+  62   3            {
+  63   4              int_to_string(bal2, bal2_s);
+  64   4              transmit_string("Account Holder: Gordon\r\n");
+  65   4              transmit_string("Account Balance: <>\r\n");
+  66   4              transmit_string(bal2_s);
+  67   4              transmit_string("\r\n");
+  68   4            }
+  69   3            else
+  70   3            {
+  71   4              transmit_string("No such account, please enter valid details\r\n");
+  72   4            }
+  73   3            goto initial_state;
+  74   3          }
+  75   2          else if (ch == 'w' || ch == 'W')
+  76   2          {
+  77   3            transmit_string("Withdraw state, enter account number\r\n");
+  78   3            acc_no = receive_char();
+  79   3      
+  80   3            if (acc_no == '1')
+  81   3            {
+  82   4              int_to_string(bal1, bal1_s);
+  83   4              transmit_string("Account Holder: Steven\r\n");
+  84   4              transmit_string("Account Balance: ");
+  85   4              transmit_string(bal1_s);
+  86   4              transmit_string("\r\n");
+  87   4              transmit_string("Enter Amount, in hundreds\r\n");
+  88   4              d2 = receive_char();
+  89   4              d1 = receive_char();
+  90   4              if ((int)d2 > 57 || (int)d2 < 48)
+  91   4              {
+  92   5                transmit_string("Invalid Amount\r\n");
+  93   5                goto initial_state;
+  94   5              }
+  95   4              if ((int)d1 > 57 || (int)d1 < 48)
+  96   4              {
+  97   5                transmit_string("Invalid Amount\r\n");
+  98   5                goto initial_state;
+  99   5              }
+ 100   4              amt = (d2 - '0') * 1000 + (d1 - '0') * 100;
+ 101   4              if (amt > bal1)
+ 102   4              {
+ 103   5                transmit_string("Insufficient Funds\r\n");
+ 104   5                goto initial_state;
+ 105   5              }
+ 106   4              else
+ 107   4              {
+ 108   5                bal1 = bal1 - amt;
+ 109   5                int_to_string(bal1, bal1_s);
+ 110   5                transmit_string("Remaining Balance: \r\n");
+ 111   5                transmit_string(bal1_s);
+ 112   5                transmit_string("\r\n");
+ 113   5                fiveh = amt / 500;
+ 114   5                oneh = (amt - (fiveh * 500)) / 100;
+ 115   5                int_to_string(fiveh, fiveh_s);
+ 116   5                int_to_string(oneh, oneh_s);
+C51 COMPILER V9.60.7.0   MAIN                                                              03/27/2024 18:39:30 PAGE 3   
+
+ 117   5                transmit_string("500 Notes: \r\n");
+ 118   5                transmit_string(fiveh_s);
+ 119   5                transmit_string("\r\n");
+ 120   5                transmit_string("100 Notes: \r\n");
+ 121   5                transmit_string(oneh_s);
+ 122   5                transmit_string("\r\n");
+ 123   5                goto initial_state;
+ 124   5              }
+ 125   4            }
+ 126   3            else if (acc_no == '2')
+ 127   3            {
+ 128   4              int_to_string(bal2, bal2_s);
+ 129   4              transmit_string("Account Holder: Gordon\r\n");
+ 130   4              transmit_string("Account Balance: <>\r\n");
+ 131   4              transmit_string(bal2_s);
+ 132   4              transmit_string("\r\n");
+ 133   4              transmit_string("Enter Amount, in hundreds\r\n");
+ 134   4              d2 = receive_char();
+ 135   4              d1 = receive_char();
+ 136   4              if ((int)d2 > 57 || (int)d2 < 48)
+ 137   4              {
+ 138   5                transmit_string("Invalid Amount\r\n");
+ 139   5                goto initial_state;
+ 140   5              }
+ 141   4              if ((int)d1 > 57 || (int)d1 < 48)
+ 142   4              {
+ 143   5                transmit_string("Invalid Amount\r\n");
+ 144   5                goto initial_state;
+ 145   5              }
+ 146   4              amt = (d2 - '0') * 1000 + (d1 - '0') * 100;
+ 147   4              if (amt > bal2)
+ 148   4              {
+ 149   5                transmit_string("Insufficient Funds\r\n");
+ 150   5                goto initial_state;
+ 151   5              }
+ 152   4              else
+ 153   4              {
+ 154   5                bal2 = bal2 - amt;
+ 155   5                int_to_string(bal2, bal2_s);
+ 156   5                transmit_string("Remaining Balance: \r\n");
+ 157   5                transmit_string(bal2_s);
+ 158   5                transmit_string("\r\n");
+ 159   5                fiveh = amt / 500;
+ 160   5                oneh = (amt - (fiveh * 500)) / 100;
+ 161   5                int_to_string(fiveh, fiveh_s);
+ 162   5                int_to_string(oneh, oneh_s);
+ 163   5                transmit_string("500 Notes: \r\n");
+ 164   5                transmit_string(fiveh_s);
+ 165   5                transmit_string("\r\n");
+ 166   5                transmit_string("100 Notes: \r\n");
+ 167   5                transmit_string(oneh_s);
+ 168   5                transmit_string("\r\n");
+ 169   5                goto initial_state;
+ 170   5              }
+ 171   4            }
+ 172   3          }
+ 173   2          else
+ 174   2          {
+ 175   3            transmit_string("No such account, please enter valid details\r\n");
+ 176   3          }
+ 177   2          msdelay(100);
+ 178   2        }
+C51 COMPILER V9.60.7.0   MAIN                                                              03/27/2024 18:39:30 PAGE 4   
+
+ 179   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1334    ----
+   CONSTANT SIZE    =    388    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     30      25
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,82 @@
+A51 MACRO ASSEMBLER  PART2                                                                01/29/2024 15:50:44 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\part2.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE part2.a51 SET(SMALL) DEBUG PRINT(.\Listings\part2.lst) OBJECT(.\Objects
+                      \part2.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020100            3     LJMP MAIN
+0100                   4     ORG 100H
+0100                   5     MAIN:
+0100 759001            6     MOV P1, #01H
+0103 3130              7     CALL DELAY_5s
+0105 759000            8     MOV P1, #00H
+0108 80FE              9     HERE: SJMP HERE
+0130                  10     ORG 130H
+                      11     
+0130                  12     DELAY_5s:
+                      13     
+0130 C000             14     push 00h
+0132 7814             15     mov r0, #20
+0134 313B             16     h4: acall delay_250ms
+0136 D8FC             17     djnz r0, h4
+0138 D000             18     pop 00h
+013A 22               19     ret
+                      20     
+                      21     
+013B                  22     delay_250ms:
+013B C000             23     push 00h
+013D 78FA             24     mov r0, #250
+013F 3146             25     h3: acall delay_1ms
+0141 D8FC             26     djnz r0, h3
+0143 D000             27     pop 00h
+0145 22               28     ret
+                      29     
+                      30     
+0146                  31     delay_1ms:
+0146 C000             32     push 00h
+0148 7804             33     mov r0, #4
+014A 3151             34     h2: acall delay_250us
+014C D8FC             35     djnz r0, h2
+014E D000             36     pop 00h
+0150 22               37     ret
+0151                  38     delay_250us:
+0151 C000             39     push 00h
+0153 78F4             40     mov r0, #244
+0155 D8FE             41     h1: djnz r0, h1
+0157 D000             42     pop 00h
+0159 22               43     ret
+                      44     
+                      45     
+                      46     
+                      47     END
+A51 MACRO ASSEMBLER  PART2                                                                01/29/2024 15:50:44 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY_1MS. . . . .  C ADDR   0146H   A   
+DELAY_250MS. . . .  C ADDR   013BH   A   
+DELAY_250US. . . .  C ADDR   0151H   A   
+DELAY_5S . . . . .  C ADDR   0130H   A   
+H1 . . . . . . . .  C ADDR   0155H   A   
+H2 . . . . . . . .  C ADDR   014AH   A   
+H3 . . . . . . . .  C ADDR   013FH   A   
+H4 . . . . . . . .  C ADDR   0134H   A   
+HERE . . . . . . .  C ADDR   0108H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

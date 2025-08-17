@@ -1,0 +1,60 @@
+A51 MACRO ASSEMBLER  LAB2                                                                 01/23/2024 00:53:16 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\lab2.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE lab2.a51 SET(SMALL) DEBUG PRINT(.\Listings\lab2.lst) OBJECT(.\Objects\l
+                      ab2.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020100            3     LJMP MAIN
+0100                   4     ORG 100H
+0100                   5     MAIN:
+0100 3130              6     CALL MAX
+0102 80FE              7     HERE: SJMP HERE
+0130                   8     ORG 130H
+                       9     
+0130                  10     MAX:
+                      11     
+0130 7807             12     MOV R0,#7
+0132 7960             13     MOV R1,#60H  
+0134 E7               14     MOV A,@R1
+0135 FA               15     MOV R2,A
+                      16     
+0136 09               17     LOOP:INC R1
+0137 EA               18     MOV A,R2
+0138 97               19     SUBB A,@R1
+                      20     
+0139 5002             21     JNC JUMP
+013B E7               22     MOV A,@R1
+013C FA               23     MOV R2,A
+                      24     
+013D                  25     JUMP: 
+013D C3               26     CLR C
+013E D8F6             27     DJNZ R0,LOOP
+                      28     
+0140 8A70             29     MOV 70H,R2
+0142 22               30     RET
+                      31     END
+A51 MACRO ASSEMBLER  LAB2                                                                 01/23/2024 00:53:16 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+HERE . . . . . . .  C ADDR   0102H   A   
+JUMP . . . . . . .  C ADDR   013DH   A   
+LOOP . . . . . . .  C ADDR   0136H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+MAX. . . . . . . .  C ADDR   0130H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

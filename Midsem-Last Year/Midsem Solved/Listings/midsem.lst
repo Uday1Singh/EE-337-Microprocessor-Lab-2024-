@@ -1,0 +1,107 @@
+A51 MACRO ASSEMBLER  MIDSEM                                                               02/10/2024 02:13:47 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\midsem.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE midsem.a51 SET(SMALL) DEBUG PRINT(.\Listings\midsem.lst) OBJECT(.\Objec
+                      ts\midsem.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020130            3     LJMP MAIN
+0130                   4     ORG 130H
+0130                   5     MAIN:
+                       6     
+0130 7570D8            7     MOV 70H,#216
+0133 7571AD            8     MOV 71H,#173
+                       9     
+0136 7AFF             10     MOV R2,#255
+0138 7B01             11     MOV R3,#1;
+013A                  12     LOOP1:
+013A E570             13     MOV A,70H
+013C 8BF0             14     MOV B,R3
+013E A4               15     MUL AB
+013F 85F060           16     MOV 60H,B
+0142 F561             17     MOV 61H,A
+0144 C3               18     CLR C
+0145 2401             19     ADD A,#1
+0147 F561             20     MOV 61H,A
+                      21     
+0149 E560             22     MOV A,60H
+014B 3400             23     ADDC A,#0
+014D F560             24     MOV 60H,A
+                      25     
+014F 315B             26     ACALL MODULUS
+0151 EF               27     MOV A,R7
+0152 7003             28     JNZ K1
+                      29     
+0154 0B               30     INC R3
+0155 DAE3             31     DJNZ R2,LOOP1
+0157                  32     K1:
+0157 8F72             33     MOV 72H,R7
+0159 8024             34     SJMP E2
+                      35     
+                      36     
+015B                  37     MODULUS:
+015B AC71             38     MOV R4,71H
+015D 7EFF             39     MOV R6,#255
+015F 7F00             40     MOV R7,#0
+                      41     
+0161                  42     LOOP2:
+0161 0F               43     INC R7
+0162 C3               44     CLR C
+0163 E561             45     MOV A,61H
+0165 9C               46     SUBB A,R4
+0166 F561             47     MOV 61H,A
+                      48     
+0168 E560             49     MOV A,60H
+016A 9400             50     SUBB A,#0
+016C F560             51     MOV 60H,A
+                      52     
+016E E560             53     MOV A,60H
+0170 7008             54     JNZ C1
+0172 E561             55     MOV A,61H
+0174 C3               56     CLR C
+0175 9C               57     SUBB A,R4
+A51 MACRO ASSEMBLER  MIDSEM                                                               02/10/2024 02:13:47 PAGE     2
+
+0176 4004             58     JC E1
+0178 6004             59     JZ ENDING
+                      60     
+017A                  61     C1:
+017A DEE5             62     DJNZ R6,LOOP2
+017C 7F00             63     E1: MOV R7,#0
+017E                  64     ENDING:
+017E 22               65     RET
+                      66     
+                      67     
+017F                  68     E2:
+017F 80FE             69     HERE: SJMP HERE
+                      70     END
+A51 MACRO ASSEMBLER  MIDSEM                                                               02/10/2024 02:13:47 PAGE     3
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+C1 . . . . . . . .  C ADDR   017AH   A   
+E1 . . . . . . . .  C ADDR   017CH   A   
+E2 . . . . . . . .  C ADDR   017FH   A   
+ENDING . . . . . .  C ADDR   017EH   A   
+HERE . . . . . . .  C ADDR   017FH   A   
+K1 . . . . . . . .  C ADDR   0157H   A   
+LOOP1. . . . . . .  C ADDR   013AH   A   
+LOOP2. . . . . . .  C ADDR   0161H   A   
+MAIN . . . . . . .  C ADDR   0130H   A   
+MODULUS. . . . . .  C ADDR   015BH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

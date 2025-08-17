@@ -1,0 +1,379 @@
+C51 COMPILER V9.60.7.0   LAB6_2                                                            03/11/2024 14:48:01 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE LAB6_2
+OBJECT MODULE PLACED IN .\Objects\lab6_2.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE lab6_2.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\la
+                    -b6_2.lst) TABS(2) OBJECT(.\Objects\lab6_2.obj)
+
+line level    source
+
+   1          #include <at89c5131.h>
+   2          #include "lcd.h"
+   3          
+   4          code unsigned char display_msgsa[]="     Sa(low)    ";            //Display msg on 1st line of lcd
+   5          code unsigned char display_msgre[]="       Re       ";            //Display msg on 1st line of lcd
+   6          code unsigned char display_msgga[]="       Ga       ";  
+   7          code unsigned char display_msgma[]="       Ma       ";  
+   8          code unsigned char display_msgpa[]="       Pa       ";  
+   9          code unsigned char display_msgdha[]="      Dha       "; 
+  10          code unsigned char display_msgni[]="       Ni       ";
+  11          code unsigned char display_msgS_a[]="    Sa(high)    ";
+  12          code unsigned char display_msgSi[]="    Silence     ";  
+  13          
+  14          sbit p77=P3^7;
+  15          sbit p66=P3^6;
+  16          sbit p55=P3^5;
+  17          sbit p44=P3^4;
+  18          sbit p33=P3^3;
+  19          sbit p22=P3^2;
+  20          sbit p11=P3^1;
+  21          sbit p00=P3^0;
+  22          
+  23          sbit LED=P0^7;
+  24          
+  25          
+  26          int i;
+  27          int r;
+  28          int c;
+  29          
+  30          void main(void)
+  31          {
+  32   1        TMOD = 0x11;  
+  33   1      while(1)
+  34   1      { 
+  35   2      
+  36   2      P3 = 0x0F;  
+  37   2      
+  38   2      p44 = 0;
+  39   2      p55 = 0;
+  40   2      p66 = 0;
+  41   2      p77 = 0;
+  42   2        
+  43   2      check:  
+  44   2            while(p11 && p22 && p33 && p00==0)
+  45   2            {   
+  46   3            } 
+  47   2      
+  48   2            while(p11 && p22 && p33 && p00!=0)
+  49   2            {}
+  50   2      
+  51   2      
+  52   2            msdelay(20);
+  53   2      
+  54   2      if(p11 && p22 && p33 && p00!=0)
+C51 COMPILER V9.60.7.0   LAB6_2                                                            03/11/2024 14:48:01 PAGE 2   
+
+  55   2      {
+  56   3      goto check; 
+  57   3      }
+  58   2      
+  59   2      if(p33==0)c=1;
+  60   2      else if(p22==0)c=2; 
+  61   2      else if(p11==0)c=3; 
+  62   2      else if(p00==0)c=4; 
+  63   2      
+  64   2      p44=0;
+  65   2      p55=1;
+  66   2      p66=1;
+  67   2      p77=1;
+  68   2      if(p11==0 || p22==0 || p33==0 || p00==0)
+  69   2      {
+  70   3      r=1;
+  71   3      goto end;
+  72   3      }
+  73   2      
+  74   2      p44=1;
+  75   2      p55=0;
+  76   2      p66=1;
+  77   2      p77=1;
+  78   2      if(p11==0 || p22==0 || p33==0 || p00==0)
+  79   2      {
+  80   3      r=2;
+  81   3        goto end;
+  82   3      }
+  83   2      
+  84   2      p44=1;
+  85   2      p55=1;
+  86   2      p66=0;
+  87   2      p77=1;
+  88   2      if(p11==0 || p22==0 || p33==0 || p00==0)
+  89   2      {
+  90   3      r=3;
+  91   3      goto end;
+  92   3      }
+  93   2      
+  94   2      p44=1;
+  95   2      p55=1;
+  96   2      p66=1;
+  97   2      p77=0;
+  98   2      if(p11==0 || p22==0 || p33==0 || p00==0)
+  99   2      {
+ 100   3      r=4;
+ 101   3      goto end; 
+ 102   3      }
+ 103   2      
+ 104   2      ///////////////////////////////////////////////////////
+ 105   2      
+ 106   2      end:
+ 107   2      if(r==1 && c==1)
+ 108   2      {
+ 109   3        lcd_init();
+ 110   3        lcd_cmd(0x80);                          
+ 111   3        msdelay(4);
+ 112   3        lcd_write_string(display_msgsa);
+ 113   3        
+ 114   3      for (i=20; i>0; i--){ 
+ 115   4          TL1 = 0xAF;
+ 116   4          TH1 = 0x3C;
+C51 COMPILER V9.60.7.0   LAB6_2                                                            03/11/2024 14:48:01 PAGE 3   
+
+ 117   4          TR1 = 1;
+ 118   4          // Sa
+ 119   4          while (TF1 == 0)//POLLING
+ 120   4            {
+ 121   5              LED = ~LED;
+ 122   5              TL0 = 0xBA;  
+ 123   5              TH0 = 0xEF;
+ 124   5              TR0 = 1;  
+ 125   5              
+ 126   5              while(TF0 == 0);  
+ 127   5              TR0 = 0;  
+ 128   5              TF0 = 0;
+ 129   5            }
+ 130   4          TR1 = 0;
+ 131   4          TF1 = 0;
+ 132   4          }
+ 133   3        
+ 134   3      }
+ 135   2      if(r==1 && c==2)
+ 136   2      {
+ 137   3        lcd_init();
+ 138   3        lcd_cmd(0x80);                          
+ 139   3        msdelay(4);
+ 140   3        lcd_write_string(display_msgre);
+ 141   3        
+ 142   3      for (i=30; i>0; i--){
+ 143   4          TL1 = 0xAF;
+ 144   4          TH1 = 0x3C;
+ 145   4          TR1 = 1;
+ 146   4          // Re
+ 147   4          while (TF1 == 0)
+ 148   4            {
+ 149   5              LED = ~LED;
+ 150   5              TL0 = 0x88;  
+ 151   5              TH0 = 0xF1;
+ 152   5              TR0 = 1;  
+ 153   5              
+ 154   5              while(TF0 == 0);  
+ 155   5              TR0 = 0;  
+ 156   5              TF0 = 0;
+ 157   5            }
+ 158   4          TR1 = 0;
+ 159   4          TF1 = 0;  
+ 160   4          }
+ 161   3        
+ 162   3      }
+ 163   2      if(r==1 && c==3)
+ 164   2      {
+ 165   3        lcd_init();
+ 166   3        lcd_cmd(0x80);                          
+ 167   3        msdelay(4);
+ 168   3        lcd_write_string(display_msgga);
+ 169   3        
+ 170   3      for (i=40; i>0; i--){
+ 171   4          TL1 = 0xAF;
+ 172   4          TH1 = 0x3C;
+ 173   4          TR1 = 1;
+ 174   4          // Ga
+ 175   4          while (TF1 == 0)
+ 176   4            {
+ 177   5              LED = ~LED;
+ 178   5              TL0 = 0xFA;  
+C51 COMPILER V9.60.7.0   LAB6_2                                                            03/11/2024 14:48:01 PAGE 4   
+
+ 179   5              TH0 = 0xF2;
+ 180   5              TR0 = 1;  
+ 181   5              
+ 182   5              while(TF0 == 0);  
+ 183   5              TR0 = 0;  
+ 184   5              TF0 = 0;
+ 185   5            }
+ 186   4          TR1 = 0;
+ 187   4          TF1 = 0;  
+ 188   4          } 
+ 189   3        
+ 190   3      }
+ 191   2      if(r==2 && c==1)
+ 192   2      {
+ 193   3        lcd_init();
+ 194   3        lcd_cmd(0x80);                          
+ 195   3        msdelay(4);
+ 196   3        lcd_write_string(display_msgma);
+ 197   3      
+ 198   3          for (i=20; i>0; i--){
+ 199   4          TL1 = 0xAF;
+ 200   4          TH1 = 0x3C;
+ 201   4          TR1 = 1;  
+ 202   4          // Ma
+ 203   4          while (TF1 == 0)
+ 204   4            {
+ 205   5              LED = ~LED;
+ 206   5              TL0 = 0xCB;  
+ 207   5              TH0 = 0xF3;
+ 208   5              TR0 = 1;  
+ 209   5              
+ 210   5              while(TF0 == 0);  
+ 211   5              TR0 = 0;  
+ 212   5              TF0 = 0;
+ 213   5            }
+ 214   4          TR1 = 0;
+ 215   4          TF1 = 0;  
+ 216   4          } 
+ 217   3        
+ 218   3      }
+ 219   2      if(r==2 && c==2)
+ 220   2      {
+ 221   3        lcd_init();
+ 222   3        lcd_cmd(0x80);                          
+ 223   3        msdelay(4);
+ 224   3        lcd_write_string(display_msgpa);
+ 225   3        
+ 226   3      for (i=40; i>0; i--){
+ 227   4          TL1 = 0xAF;
+ 228   4          TH1 = 0x3C;
+ 229   4          TR1 = 1;  
+ 230   4          // Pa
+ 231   4          while (TF1 == 0)
+ 232   4            {
+ 233   5              LED = ~LED;
+ 234   5              TL0 = 0x26;  
+ 235   5              TH0 = 0xF5;
+ 236   5              TR0 = 1;  
+ 237   5              
+ 238   5              while(TF0 == 0);  
+ 239   5              TR0 = 0;  
+ 240   5              TF0 = 0;
+C51 COMPILER V9.60.7.0   LAB6_2                                                            03/11/2024 14:48:01 PAGE 5   
+
+ 241   5            }
+ 242   4          TR1 = 0;
+ 243   4          TF1 = 0;
+ 244   4          } 
+ 245   3        
+ 246   3      }
+ 247   2      if(r==2 && c==3)
+ 248   2      {
+ 249   3        lcd_init();
+ 250   3        lcd_cmd(0x80);                          
+ 251   3        msdelay(4);
+ 252   3        lcd_write_string(display_msgdha);
+ 253   3        
+ 254   3      for (i=30; i>0; i--){
+ 255   4          TL1 = 0xAF;
+ 256   4          TH1 = 0x3C;
+ 257   4          TR1 = 1;
+ 258   4          // Dha
+ 259   4          while (TF1 == 0)
+ 260   4            {
+ 261   5              LED = ~LED;
+ 262   5              TL0 = 0x3C;  
+ 263   5              TH0 = 0xF6;
+ 264   5              TR0 = 1;  
+ 265   5              
+ 266   5              while(TF0 == 0);  
+ 267   5              TR0 = 0;  
+ 268   5              TF0 = 0;
+ 269   5            }
+ 270   4          TR1 = 0;
+ 271   4          TF1 = 0;
+ 272   4          } 
+ 273   3        
+ 274   3      }
+ 275   2      if(r==3 && c==1)
+ 276   2      {
+ 277   3        lcd_init();
+ 278   3        lcd_cmd(0x80);                          
+ 279   3        msdelay(4);
+ 280   3        lcd_write_string(display_msgni);
+ 281   3        
+ 282   3          for (i=40; i>0; i--){
+ 283   4          TL1 = 0xAF;
+ 284   4          TH1 = 0x3C;
+ 285   4          TR1 = 1;
+ 286   4          // Ni
+ 287   4          while (TF1 == 0)
+ 288   4            {
+ 289   5              LED = ~LED;
+ 290   5              TL0 = 0x51;  
+ 291   5              TH0 = 0xF7;
+ 292   5              TR0 = 1;  
+ 293   5              
+ 294   5              while(TF0 == 0);  
+ 295   5              TR0 = 0;  
+ 296   5              TF0 = 0;
+ 297   5            }
+ 298   4          TR1 = 0;
+ 299   4          TF1 = 0;
+ 300   4          }
+ 301   3        
+ 302   3      }
+C51 COMPILER V9.60.7.0   LAB6_2                                                            03/11/2024 14:48:01 PAGE 6   
+
+ 303   2      if(r==3 && c==2)
+ 304   2      {
+ 305   3        lcd_init();
+ 306   3        lcd_cmd(0x80);                          
+ 307   3        msdelay(4);
+ 308   3        lcd_write_string(display_msgS_a);
+ 309   3      
+ 310   3            for (i=20; i>0; i--){
+ 311   4          TL1 = 0xAF;
+ 312   4          TH1 = 0x3C;
+ 313   4          TR1 = 1;
+ 314   4          // Sa (high)
+ 315   4          while (TF1 == 0)
+ 316   4            {
+ 317   5              LED = ~LED;
+ 318   5              TL0 = 0xDC;  
+ 319   5              TH0 = 0xF7;
+ 320   5              TR0 = 1;  
+ 321   5              
+ 322   5              while(TF0 == 0);  
+ 323   5              TR0 = 0;  
+ 324   5              TF0 = 0;
+ 325   5            }
+ 326   4          TR1 = 0;
+ 327   4          TF1 = 0;
+ 328   4          }
+ 329   3        
+ 330   3      }
+ 331   2      if(r==3 && c==3)
+ 332   2      {
+ 333   3        lcd_init();
+ 334   3        lcd_cmd(0x80);                          
+ 335   3        msdelay(4);
+ 336   3        lcd_write_string(display_msgSi);
+ 337   3      }
+ 338   2      
+ 339   2      
+ 340   2      
+ 341   2        
+ 342   2      } 
+ 343   1      }
+ 344          
+ 345          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1100    ----
+   CONSTANT SIZE    =    153    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      6       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

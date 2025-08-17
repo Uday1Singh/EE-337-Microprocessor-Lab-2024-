@@ -1,0 +1,98 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    02/10/2024  02:13:47  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\midsem.obj TO .\Objects\midsem PRINT (.\Listings\midsem.m51) RAMSIZE (256)
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\midsem.obj (MIDSEM)
+
+
+LINK MAP OF MODULE:  .\Objects\midsem (MIDSEM)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0181H     ABSOLUTE     
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\midsem (MIDSEM)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MIDSEM
+  D:00F0H         SYMBOL        B
+  C:017AH         SYMBOL        C1
+  C:017CH         SYMBOL        E1
+  C:017FH         SYMBOL        E2
+  C:017EH         SYMBOL        ENDING
+  C:017FH         SYMBOL        HERE
+  C:0157H         SYMBOL        K1
+  C:013AH         SYMBOL        LOOP1
+  C:0161H         SYMBOL        LOOP2
+  C:0130H         SYMBOL        MAIN
+  C:015BH         SYMBOL        MODULUS
+  C:0000H         LINE#         3
+  C:0130H         LINE#         7
+  C:0133H         LINE#         8
+  C:0136H         LINE#         10
+  C:0138H         LINE#         11
+  C:013AH         LINE#         13
+  C:013CH         LINE#         14
+  C:013EH         LINE#         15
+  C:013FH         LINE#         16
+  C:0142H         LINE#         17
+  C:0144H         LINE#         18
+  C:0145H         LINE#         19
+  C:0147H         LINE#         20
+  C:0149H         LINE#         22
+  C:014BH         LINE#         23
+  C:014DH         LINE#         24
+  C:014FH         LINE#         26
+  C:0151H         LINE#         27
+  C:0152H         LINE#         28
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  02/10/2024  02:13:47  PAGE 2
+
+
+  C:0154H         LINE#         30
+  C:0155H         LINE#         31
+  C:0157H         LINE#         33
+  C:0159H         LINE#         34
+  C:015BH         LINE#         38
+  C:015DH         LINE#         39
+  C:015FH         LINE#         40
+  C:0161H         LINE#         43
+  C:0162H         LINE#         44
+  C:0163H         LINE#         45
+  C:0165H         LINE#         46
+  C:0166H         LINE#         47
+  C:0168H         LINE#         49
+  C:016AH         LINE#         50
+  C:016CH         LINE#         51
+  C:016EH         LINE#         53
+  C:0170H         LINE#         54
+  C:0172H         LINE#         55
+  C:0174H         LINE#         56
+  C:0175H         LINE#         57
+  C:0176H         LINE#         58
+  C:0178H         LINE#         59
+  C:017AH         LINE#         62
+  C:017CH         LINE#         63
+  C:017EH         LINE#         65
+  C:017FH         LINE#         69
+  -------         ENDMOD        MIDSEM
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0054H BYTE ( 4%) *
+******************************************************************************
+
+Program Size: data=8.0 xdata=0 code=385
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

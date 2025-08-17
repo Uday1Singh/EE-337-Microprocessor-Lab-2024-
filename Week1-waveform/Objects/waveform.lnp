@@ -1,0 +1,3 @@
+".\Objects\waveform.obj" 
+TO ".\Objects\waveform" 
+PRINT(".\Listings\waveform.m51") RAMSIZE(256) 

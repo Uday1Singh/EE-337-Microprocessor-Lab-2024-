@@ -1,0 +1,63 @@
+A51 MACRO ASSEMBLER  GCD                                                                  01/29/2024 17:38:17 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\gcd.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE gcd.a51 SET(SMALL) DEBUG PRINT(.\Listings\gcd.lst) OBJECT(.\Objects\gcd
+                      .obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0H
+0000 020100            2     LJMP MAIN
+0100                   3     ORG 100H
+0100                   4     MAIN: 
+                       5     
+0100 3130              6     CALL XYZ
+0102 80FE              7     HERE: SJMP HERE
+0130                   8     ORG 130H
+                       9     
+0130 75501B           10     XYZ:        MOV 50H , #1BH
+0133 75510F           11                     MOV 51H , #0FH
+0136 E550             12                     MOV A , 50H
+0138 8551F0           13                     MOV B , 51H
+013B 95F0             14     S:            SUBB A , B
+013D 4009             15                     JC HERE1
+013F 6009             16                     JZ HERE2
+0141 AAF0             17                     MOV R2 , B
+0143 BA00F5           18                     CJNE R2 , #00H , S
+0146 800F             19                     JMP ENDING
+0148 F4               20     HERE1:   CPL A
+0149 04               21                     INC A
+014A 65F0             22     HERE2:   XRL A , B
+014C 62F0             23                     XRL B , A
+014E 65F0             24                     XRL A , B
+0150 AAF0             25                     MOV R2 , B
+0152 BA00E6           26                     CJNE R2 , #00H , S
+0155 8000             27                     JMP ENDING
+                      28     
+0157 F552             29     ENDING: MOV 52H , A
+0159 22               30     RET
+                      31     END
+A51 MACRO ASSEMBLER  GCD                                                                  01/29/2024 17:38:17 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+ENDING . . . . . .  C ADDR   0157H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+HERE1. . . . . . .  C ADDR   0148H   A   
+HERE2. . . . . . .  C ADDR   014AH   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+S. . . . . . . . .  C ADDR   013BH   A   
+XYZ. . . . . . . .  C ADDR   0130H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

@@ -1,0 +1,3 @@
+".\Objects\part2.obj" 
+TO ".\Objects\part2" 
+PRINT(".\Listings\part2.m51") RAMSIZE(256) 

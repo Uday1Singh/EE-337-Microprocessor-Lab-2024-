@@ -1,0 +1,294 @@
+A51 MACRO ASSEMBLER  WEEK51                                                               02/05/2024 16:39:57 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\week51.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE week51.a51 SET(SMALL) DEBUG PRINT(.\Listings\week51.lst) OBJECT(.\Objec
+                      ts\week51.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+                       2     
+0000                   3     ORG 0H
+0000 020100            4     LJMP MAIN
+0100                   5     ORG 100H
+                       6             
+0100                   7     MAIN:
+0100 315E              8             CALL TAKE_INP
+0102 31DB              9             CALL QUANT_ENC  
+0104 31F4             10             CALL LED_DISP
+0106 80FE             11             HERE: SJMP HERE
+0130                  12     ORG 130H
+                      13     
+0130                  14     DELAY:
+0130 C000             15             PUSH 00H
+0132 C001             16             PUSH 01H
+0134 7921             17             MOV R1, #33
+0136                  18             L1: 
+0136 78F9             19                     MOV R0, #249
+0138 D902             20                     DJNZ R1, L2
+013A 8006             21             JMP FRWRD
+                      22                     
+013C                  23             L2: 
+013C 512D             24                     CALL delay_1ms
+013E D8FC             25                     DJNZ R0, L2
+0140 80F4             26                     JMP L1
+                      27             
+0142                  28             FRWRD:
+0142 D001             29             POP 01H
+0144 D000             30             POP 00H
+0146 22               31     RET
+                      32     
+0147                  33     DELAY_4S:
+0147 C000             34             PUSH 00H
+0149 C001             35             PUSH 01H
+014B 7911             36             MOV R1, #17
+014D                  37             L3: 
+014D 78F9             38                     MOV R0, #249
+014F D902             39                     DJNZ R1, L4
+0151 8006             40             JMP FRWRD1
+                      41                     
+0153                  42             L4: 
+0153 512D             43                     CALL delay_1ms
+0155 D8FC             44                     DJNZ R0, L4
+0157 80F4             45                     JMP L3
+                      46             
+0159                  47             FRWRD1:
+0159 D001             48             POP 01H
+015B D000             49             POP 00H
+015D 22               50     RET
+                      51     
+015E                  52     TAKE_INP:
+                      53     
+015E 75900F           54             MOV 90H, #00FH   
+0161 D294             55             SETB P1.4
+0163 3130             56             CALL DELAY
+0165 B294             57             CPL P1.4
+A51 MACRO ASSEMBLER  WEEK51                                                               02/05/2024 16:39:57 PAGE     2
+
+0167 E590             58             MOV A, 90H
+0169 F8               59             MOV R0, A                
+                      60             
+016A 75900F           61             MOV 90H, #00FH
+016D D295             62             SETB P1.5
+016F 3130             63             CALL DELAY
+0171 B295             64             CPL P1.5
+0173 E590             65             MOV A, 90H
+0175 C4               66             SWAP A           
+0176 28               67             ADD A, R0
+0177 F8               68             MOV R0, A        
+                      69     
+0178 75900F           70             MOV 90H, #00FH
+017B D294             71             SETB P1.4
+017D D295             72             SETB P1.5
+017F 3130             73             CALL DELAY
+0181 B295             74             CPL P1.5
+0183 B294             75             CPL P1.4
+0185 E590             76             MOV A, 90H               
+0187 F9               77             MOV R1, A
+                      78             
+0188 75900F           79             MOV 90H, #00FH
+018B D296             80             SETB P1.6
+018D 3130             81             CALL DELAY
+018F B296             82             CPL P1.6
+0191 E590             83             MOV A, 90H
+0193 C4               84             SWAP A                   
+0194 29               85             ADD A, R1
+0195 FA               86             MOV R2, A
+                      87             
+                      88             
+0196 75900F           89             MOV 90H, #00FH   
+0199 D296             90             SETB P1.6
+019B D294             91             SETB P1.4
+019D 3130             92             CALL DELAY
+019F B296             93             CPL P1.6
+01A1 B294             94             CPL P1.4
+01A3 E590             95             MOV A, 90H
+01A5 FB               96             MOV R3, A                
+                      97             
+01A6 75900F           98             MOV 90H, #00FH
+01A9 D296             99             SETB P1.6
+01AB D295            100             SETB P1.5
+01AD 3130            101             CALL DELAY
+01AF B296            102             CPL P1.6
+01B1 B295            103             CPL P1.5
+01B3 E590            104             MOV A, 90H               
+01B5 C4              105             SWAP A
+01B6 2B              106             ADD A, R3
+01B7 FB              107             MOV R3, A
+                     108     
+01B8 75900F          109             MOV 90H, #00FH
+01BB D296            110             SETB P1.6
+01BD D295            111             SETB P1.5
+01BF D294            112             SETB P1.4
+01C1 3130            113             CALL DELAY
+01C3 B296            114             CPL P1.6
+01C5 B295            115             CPL P1.5
+01C7 B294            116             CPL P1.4
+01C9 E590            117             MOV A, 90H               
+01CB FC              118             MOV R4, A
+                     119             
+01CC 75900F          120             MOV 90H, #00FH
+01CF D297            121             SETB P1.7
+01D1 3130            122             CALL DELAY
+01D3 B297            123             CPL P1.7
+A51 MACRO ASSEMBLER  WEEK51                                                               02/05/2024 16:39:57 PAGE     3
+
+01D5 E590            124             MOV A, 90H               
+01D7 C4              125             SWAP A
+01D8 2C              126             ADD A, R4
+01D9 FC              127             MOV R4, A
+                     128             
+                     129             
+                     130             
+                     131             
+                     132             
+                     133             
+                     134     
+01DA 22              135     RET
+                     136     
+01DB                 137     QUANT_ENC:
+                     138             
+01DB E8              139             MOV A, R0
+01DC FF              140             MOV R7, A
+01DD 510F            141             CALL LEVEL_CHK
+01DF EF              142             MOV A, R7
+01E0 F8              143             MOV R0, A
+                     144             
+01E1 EA              145             MOV A, R2
+01E2 FF              146             MOV R7, A
+01E3 510F            147             CALL LEVEL_CHK
+01E5 EF              148             MOV A, R7
+01E6 FA              149             MOV R2, A
+                     150             
+01E7 EB              151             MOV A, R3
+01E8 FF              152             MOV R7, A
+01E9 510F            153             CALL LEVEL_CHK
+01EB EF              154             MOV A, R7
+01EC FB              155             MOV R3, A
+                     156             
+01ED EC              157             MOV A, R4
+01EE FF              158             MOV R7, A
+01EF 510F            159             CALL LEVEL_CHK
+01F1 EF              160             MOV A, R7
+01F2 FC              161             MOV R4, A
+                     162             
+01F3 22              163     RET
+                     164     
+01F4                 165     LED_DISP:
+01F4 E8              166             MOV A, R0
+01F5 C4              167             SWAP A
+01F6 F590            168             MOV 90H, A
+                     169             
+01F8 3147            170             CALL DELAY_4S
+                     171     
+01FA EA              172             MOV A, R2
+01FB C4              173             SWAP A
+01FC F590            174             MOV 90H, A
+                     175             
+01FE 3147            176             CALL DELAY_4S
+                     177             
+0200 EB              178             MOV A, R3
+0201 C4              179             SWAP A
+0202 F590            180             MOV 90H, A
+                     181             
+0204 3147            182             CALL DELAY_4S
+                     183             
+0206 EC              184             MOV A, R4
+0207 C4              185             SWAP A
+0208 F590            186             MOV 90H, A
+                     187             
+020A 3147            188             CALL DELAY_4S
+                     189             
+A51 MACRO ASSEMBLER  WEEK51                                                               02/05/2024 16:39:57 PAGE     4
+
+020C 80E6            190             JMP LED_DISP
+020E 22              191     RET
+                     192     
+020F                 193     LEVEL_CHK:
+020F 793F            194             MOV R1, #63
+0211 7D7F            195             MOV R5, #127
+0213 7EBF            196             MOV R6, #191
+                     197             
+0215 EF              198             MOV A, R7
+0216 99              199             SUBB A, R1
+0217 4011            200             JC LESS_64
+                     201             
+0219 EF              202             MOV A, R7
+021A 9D              203             SUBB A, R5
+021B 400A            204             JC LESS_128
+                     205             
+021D EF              206             MOV A, R7
+021E 9E              207             SUBB A, R6
+021F 4003            208             JC LESS_192
+                     209             
+0221                 210             GREATER:
+0221 7F08            211                     MOV R7, #008H
+0223 22              212                     RET
+                     213     
+0224                 214             LESS_192:
+0224 7F04            215                     MOV R7, #004H
+0226 22              216                     RET
+                     217                     
+0227                 218             LESS_128:
+0227 7F02            219                     MOV R7, #002H
+0229 22              220                     RET
+                     221             
+022A                 222             LESS_64:
+022A 7F01            223                     MOV R7, #001H
+022C 22              224                     RET
+                     225                     
+022D                 226     delay_1ms:
+022D C000            227             push 00h
+022F 7804            228             mov r0, #4
+0231 5138            229             h2: acall delay_250us
+0233 D8FC            230             djnz r0, h2
+0235 D000            231             pop 00h
+0237 22              232     ret
+                     233     
+0238                 234     delay_250us:
+0238 C000            235             push 00h
+023A 78F4            236             mov r0, #244
+023C D8FE            237             h1: djnz r0, h1
+023E D000            238             pop 00h
+0240 22              239     ret
+                     240                     
+                     241     END
+A51 MACRO ASSEMBLER  WEEK51                                                               02/05/2024 16:39:57 PAGE     5
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY. . . . . . .  C ADDR   0130H   A   
+DELAY_1MS. . . . .  C ADDR   022DH   A   
+DELAY_250US. . . .  C ADDR   0238H   A   
+DELAY_4S . . . . .  C ADDR   0147H   A   
+FRWRD. . . . . . .  C ADDR   0142H   A   
+FRWRD1 . . . . . .  C ADDR   0159H   A   
+GREATER. . . . . .  C ADDR   0221H   A   
+H1 . . . . . . . .  C ADDR   023CH   A   
+H2 . . . . . . . .  C ADDR   0231H   A   
+HERE . . . . . . .  C ADDR   0106H   A   
+L1 . . . . . . . .  C ADDR   0136H   A   
+L2 . . . . . . . .  C ADDR   013CH   A   
+L3 . . . . . . . .  C ADDR   014DH   A   
+L4 . . . . . . . .  C ADDR   0153H   A   
+LED_DISP . . . . .  C ADDR   01F4H   A   
+LESS_128 . . . . .  C ADDR   0227H   A   
+LESS_192 . . . . .  C ADDR   0224H   A   
+LESS_64. . . . . .  C ADDR   022AH   A   
+LEVEL_CHK. . . . .  C ADDR   020FH   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+QUANT_ENC. . . . .  C ADDR   01DBH   A   
+TAKE_INP . . . . .  C ADDR   015EH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

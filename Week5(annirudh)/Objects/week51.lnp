@@ -1,0 +1,3 @@
+".\Objects\week51.obj" 
+TO ".\Objects\week51" 
+PRINT(".\Listings\week51.m51") RAMSIZE(256) 

@@ -1,0 +1,255 @@
+A51 MACRO ASSEMBLER  QTWO                                                                 02/10/2024 11:16:07 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\QTWO.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE QTWO.a51 SET(SMALL) DEBUG PRINT(.\Listings\QTWO.lst) OBJECT(.\Objects\Q
+                      TWO.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020100            3     LJMP MAIN
+0100                   4     ORG 100H
+0100                   5     MAIN:
+0100 3130              6     CALL MAC
+0102 80FE              7     HERE: SJMP HERE 
+0130                   8     ORG 130H
+                       9     
+0130                  10     MAC:
+0130 5124             11     ACALL DET
+0132 E569             12     MOV A,69H
+0134 701E             13     JNZ E1
+0136 7570FF           14     MOV 70H,#0FFH
+0139 7571FF           15     MOV 71H,#0FFH
+013C 7572FF           16     MOV 72H,#0FFH
+013F 7573FF           17     MOV 73H,#0FFH
+0142 7574FF           18     MOV 74H,#0FFH
+0145 7575FF           19     MOV 75H,#0FFH
+0148 7576FF           20     MOV 76H,#0FFH
+014B 7577FF           21     MOV 77H,#0FFH
+014E 7578FF           22     MOV 78H,#0FFH
+0151 02020A           23     LJMP E2
+0154                  24     E1:
+0154 A964             25     MOV R1,64H
+0156 AA68             26     MOV R2,68H
+0158 AB65             27     MOV R3,65H
+015A AC67             28     MOV R4,67H
+015C 5165             29     ACALL MINIDET
+015E 8D70             30     MOV 70H,R5
+                      31     
+0160 A965             32     MOV R1,65H
+0162 AA66             33     MOV R2,66H
+0164 AB63             34     MOV R3,63H
+0166 AC68             35     MOV R4,68H
+0168 5165             36     ACALL MINIDET
+016A 8D71             37     MOV 71H,R5
+                      38     
+016C A963             39     MOV R1,63H
+016E AA67             40     MOV R2,67H
+0170 AB64             41     MOV R3,64H
+0172 AC66             42     MOV R4,66H
+0174 5165             43     ACALL MINIDET
+0176 8D72             44     MOV 72H,R5
+                      45     
+0178 A962             46     MOV R1,62H
+017A AA67             47     MOV R2,67H
+017C AB61             48     MOV R3,61H
+017E AC68             49     MOV R4,68H
+0180 5165             50     ACALL MINIDET
+0182 8D73             51     MOV 73H,R5
+                      52     
+0184 A960             53     MOV R1,60H
+0186 AA68             54     MOV R2,68H
+0188 AB62             55     MOV R3,62H
+018A AC66             56     MOV R4,66H
+018C 5165             57     ACALL MINIDET
+A51 MACRO ASSEMBLER  QTWO                                                                 02/10/2024 11:16:07 PAGE     2
+
+018E 8D74             58     MOV 74H,R5
+                      59     
+0190 A961             60     MOV R1,61H
+0192 AA66             61     MOV R2,66H
+0194 AB60             62     MOV R3,60H
+0196 AC67             63     MOV R4,67H
+0198 5165             64     ACALL MINIDET
+019A 8D75             65     MOV 75H,R5
+                      66     
+019C A961             67     MOV R1,61H
+019E AA65             68     MOV R2,65H
+01A0 AB62             69     MOV R3,62H
+01A2 AC64             70     MOV R4,64H
+01A4 5165             71     ACALL MINIDET
+01A6 8D76             72     MOV 76H,R5
+                      73     
+01A8 A963             74     MOV R1,63H
+01AA AA62             75     MOV R2,62H
+01AC AB65             76     MOV R3,65H
+01AE AC60             77     MOV R4,60H
+01B0 5165             78     ACALL MINIDET
+01B2 8D77             79     MOV 77H,R5
+                      80     
+01B4 A960             81     MOV R1,60H
+01B6 AA64             82     MOV R2,64H
+01B8 AB61             83     MOV R3,61H
+01BA AC63             84     MOV R4,63H
+01BC 5165             85     ACALL MINIDET
+01BE 8D78             86     MOV 78H,R5
+                      87     
+01C0 510B             88     ACALL T
+                      89     
+01C2 8569F0           90     MOV B,69H
+01C5 E570             91     MOV A,70H
+01C7 84               92     DIV AB
+01C8 F570             93     MOV 70H,A
+                      94     
+01CA 8569F0           95     MOV B,69H
+01CD E571             96     MOV A,71H
+01CF 84               97     DIV AB
+01D0 F571             98     MOV 71H,A
+                      99     
+01D2 8569F0          100     MOV B,69H
+01D5 E572            101     MOV A,72H
+01D7 84              102     DIV AB
+01D8 F572            103     MOV 72H,A
+                     104     
+01DA 8569F0          105     MOV B,69H
+01DD E573            106     MOV A,73H
+01DF 84              107     DIV AB
+01E0 F573            108     MOV 73H,A
+                     109     
+01E2 8569F0          110     MOV B,69H
+01E5 E574            111     MOV A,74H
+01E7 84              112     DIV AB
+01E8 F574            113     MOV 74H,A
+                     114     
+01EA 8569F0          115     MOV B,69H
+01ED E575            116     MOV A,75H
+01EF 84              117     DIV AB
+01F0 F575            118     MOV 75H,A
+                     119     
+01F2 8569F0          120     MOV B,69H
+01F5 E576            121     MOV A,76H
+01F7 84              122     DIV AB
+01F8 F576            123     MOV 76H,A
+A51 MACRO ASSEMBLER  QTWO                                                                 02/10/2024 11:16:07 PAGE     3
+
+                     124     
+01FA 8569F0          125     MOV B,69H
+01FD E577            126     MOV A,77H
+01FF 84              127     DIV AB
+0200 F577            128     MOV 77H,A
+                     129     
+0202 8569F0          130     MOV B,69H
+0205 E578            131     MOV A,78H
+0207 84              132     DIV AB
+0208 F578            133     MOV 78H,A
+                     134     
+020A                 135     E2:
+020A 22              136     RET
+                     137     
+                     138     
+020B                 139     T:
+020B A871            140     MOV R0,71H
+020D E573            141     MOV A,73H
+020F F571            142     MOV 71H,A
+0211 8873            143     MOV 73H,R0
+                     144     
+0213 A872            145     MOV R0,72H
+0215 E576            146     MOV A,76H
+0217 F572            147     MOV 72H,A
+0219 8876            148     MOV 76H,R0
+                     149     
+021B A875            150     MOV R0,75H
+021D E577            151     MOV A,77H
+021F F575            152     MOV 75H,A
+0221 8877            153     MOV 77H,R0
+                     154     
+0223 22              155     RET
+                     156     
+0224                 157     DET:
+0224 A860            158     MOV R0,60H
+0226 A964            159     MOV R1,64H
+0228 AA68            160     MOV R2,68H
+022A AB65            161     MOV R3,65H
+022C AC67            162     MOV R4,67H
+022E 5165            163     ACALL MINIDET
+0230 E8              164     MOV A,R0
+0231 8DF0            165     MOV B,R5
+0233 A4              166     MUL AB
+0234 F569            167     MOV 69H,A
+                     168     
+0236 A861            169     MOV R0,61H
+0238 A963            170     MOV R1,63H
+023A AA68            171     MOV R2,68H
+023C AB65            172     MOV R3,65H
+023E AC66            173     MOV R4,66H
+0240 5165            174     ACALL MINIDET
+0242 E8              175     MOV A,R0
+0243 8DF0            176     MOV B,R5
+0245 A4              177     MUL AB
+0246 F570            178     MOV 70H,A
+                     179     
+0248 A862            180     MOV R0,62H
+024A A963            181     MOV R1,63H
+024C AA67            182     MOV R2,67H
+024E AB64            183     MOV R3,64H
+0250 AC66            184     MOV R4,66H
+0252 5165            185     ACALL MINIDET
+0254 E8              186     MOV A,R0
+0255 8DF0            187     MOV B,R5
+0257 A4              188     MUL AB
+0258 F571            189     MOV 71H,A
+A51 MACRO ASSEMBLER  QTWO                                                                 02/10/2024 11:16:07 PAGE     4
+
+                     190     
+025A E569            191     MOV A,69H
+025C 2571            192     ADD A,71H
+025E C3              193     CLR C
+025F 9570            194     SUBB A,70H
+0261 FF              195     MOV R7,A
+0262 8F69            196     MOV 69H,R7
+                     197     
+0264 22              198     RET
+                     199     
+0265                 200     MINIDET:
+0265 E9              201     MOV A,R1
+0266 8AF0            202     MOV B,R2
+0268 A4              203     MUL AB
+0269 FD              204     MOV R5,A
+026A EB              205     MOV A,R3
+026B 8CF0            206     MOV B,R4
+026D A4              207     MUL AB
+026E FE              208     MOV R6,A
+026F ED              209     MOV A,R5
+0270 C3              210     CLR C
+0271 9E              211     SUBB A,R6
+0272 FD              212     MOV R5,A
+                     213     
+0273 22              214     RET
+                     215     
+                     216     END
+A51 MACRO ASSEMBLER  QTWO                                                                 02/10/2024 11:16:07 PAGE     5
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+DET. . . . . . . .  C ADDR   0224H   A   
+E1 . . . . . . . .  C ADDR   0154H   A   
+E2 . . . . . . . .  C ADDR   020AH   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+MAC. . . . . . . .  C ADDR   0130H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+MINIDET. . . . . .  C ADDR   0265H   A   
+T. . . . . . . . .  C ADDR   020BH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

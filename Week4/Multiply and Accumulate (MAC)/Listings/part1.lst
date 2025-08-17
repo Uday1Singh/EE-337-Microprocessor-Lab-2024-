@@ -1,0 +1,87 @@
+A51 MACRO ASSEMBLER  PART1                                                                01/29/2024 01:15:43 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\part1.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE part1.a51 SET(SMALL) DEBUG PRINT(.\Listings\part1.lst) OBJECT(.\Objects
+                      \part1.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0H
+0000 020100            3     LJMP MAIN
+0100                   4     ORG 100H
+0100                   5     MAIN:
+0100 3130              6     CALL MAC
+0102 80FE              7     HERE: SJMP HERE 
+0130                   8     ORG 130H
+                       9     
+0130                  10     MAC:
+                      11     
+                      12     
+0130 7F00             13     MOV R7,#00H  
+0132 E570             14     MOV A,70H
+0134 8573F0           15     MOV B,73H
+0137 A4               16     MUL AB
+0138 A9F0             17     MOV R1,B
+013A FA               18     MOV R2,A
+                      19     
+013B E571             20     MOV A,71H
+013D 8574F0           21     MOV B,74H       
+0140 A4               22     MUL AB
+0141 ABF0             23     MOV R3,B
+0143 FC               24     MOV R4,A
+                      25     
+0144 3156             26     CALL ADD16
+                      27     
+0146 E572             28     MOV A,72H
+0148 8575F0           29     MOV B,75H
+014B A4               30     MUL AB
+014C A9F0             31     MOV R1,B
+014E FA               32     MOV R2,A
+014F AB51             33     MOV R3,51H
+0151 AC52             34     MOV R4,52H
+                      35     
+                      36     
+0153 3156             37     CALL ADD16
+                      38     
+0155 22               39     RET
+                      40     
+                      41     
+0156                  42     ADD16:
+                      43     
+                      44     
+0156 EA               45     MOV A,R2
+0157 2C               46     ADD A,R4
+0158 F552             47     MOV 52H,A
+015A E9               48     MOV A,R1
+015B 3B               49     ADDC A,R3
+015C 5001             50     JNC JUMP  
+015E 0F               51     INC R7
+015F F551             52     JUMP: MOV 51H,A
+0161 8F50             53     MOV 50H,R7
+0163 C3               54     CLR C
+0164 22               55     RET
+                      56     
+                      57     END
+A51 MACRO ASSEMBLER  PART1                                                                01/29/2024 01:15:43 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+ADD16. . . . . . .  C ADDR   0156H   A   
+B. . . . . . . . .  D ADDR   00F0H   A   
+HERE . . . . . . .  C ADDR   0102H   A   
+JUMP . . . . . . .  C ADDR   015FH   A   
+MAC. . . . . . . .  C ADDR   0130H   A   
+MAIN . . . . . . .  C ADDR   0100H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

@@ -1,0 +1,183 @@
+// -- DO NOT CHANGE ANYTHING UNTIL THE **** LINE--//
+ORG 0H
+LJMP MAIN
+ORG 100H
+MAIN:
+CALL TAKE_INP
+CALL QUANT_ENC
+CALL LED_DISP
+HERE: SJMP HERE
+ORG 130H
+// *****************
+
+DELAY_8S:
+// ADD YOUR CODE HERE
+push 00h
+mov r0, #2
+h5: acall DELAY_4s
+djnz r0, h5
+pop 00h
+ret
+
+DELAY_4S:
+// ADD YOUR CODE HERE
+push 00h
+mov r0, #20
+h4: acall delay_200ms
+djnz r0, h4
+pop 00h
+ret
+
+delay_200ms:
+push 00h
+mov r0, #200
+h3: acall delay_1ms
+djnz r0, h3
+pop 00h
+ret
+
+delay_1ms:
+push 00h
+mov r0, #4
+h2: acall delay_250us
+djnz r0, h2
+pop 00h
+ret
+
+delay_250us:
+push 00h
+mov r0, #244
+h1: djnz r0, h1
+pop 00h
+ret
+
+TAKE_INP:
+MOV R0,#60H
+MOV R3,#8
+MOV R2,#16
+LOOP1:
+MOV P1,#0FH
+MOV A,P1
+ADD A,R2
+MOV P1,A
+ACALL DELAY_8S
+
+MOV A,R2
+ADD A,#16
+MOV R2,A
+
+MOV @R0,P1
+INC R0
+DJNZ R3,LOOP1
+RET
+
+QUANT_ENC:
+
+MOV A,60H
+MOV B,#16
+MUL AB
+MOV 60H,A
+
+MOV A,61H
+MOV B,#16
+MUL AB
+SWAP A
+MOV 61H,A
+
+MOV A,62H
+MOV B,#16
+MUL AB
+MOV 62H,A
+
+MOV A,63H
+MOV B,#16
+MUL AB
+SWAP A
+MOV 63H,A
+
+MOV A,64H
+MOV B,#16
+MUL AB
+MOV 64H,A
+
+MOV A,65H
+MOV B,#16
+MUL AB
+SWAP A
+MOV 65H,A
+
+MOV A,66H
+MOV B,#16
+MUL AB
+MOV 66H,A
+
+MOV A,67H
+MOV B,#16
+MUL AB
+SWAP A
+MOV 67H,A
+
+MOV A,60H
+ADD A,61H
+MOV 70H,A
+
+MOV A,62H
+ADD A,63H
+MOV 71H,A
+
+MOV A,64H
+ADD A,65H
+MOV 72H,A
+
+MOV A,66H
+ADD A,67H
+MOV 73H,A
+
+
+
+MOV R0,#70H
+MOV R2,#04
+LOOP2:
+CLR C
+MOV A,@R0
+SUBB A,#64
+JNC J1
+MOV @R0,#1
+SJMP K
+J1:
+CLR C
+MOV A,@R0
+SUBB A,#128
+JNC J2
+MOV @R0,#2
+SJMP K
+J2:
+CLR C
+MOV A,@R0
+SUBB A,#192
+JNC J3
+MOV @R0,#4
+SJMP K
+J3:
+MOV @R0,#8
+
+K:
+INC R0
+DJNZ R2,LOOP2
+
+LED_DISP:
+// ADD YOUR CODE HERE
+MOV R0,70H
+MOV R2,#4
+LOOP3:
+MOV A,@R0
+MOV B,#16
+MUL AB
+MOV P1,A
+INC R0
+ACALL DELAY_4S
+
+DJNZ R2,LOOP3
+RET
+
+END

@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\main.obj" 
+TO ".\Objects\week9_serial_comunication" 
+PRINT(".\Listings\week9_serial_comunication.m51") RAMSIZE(256) 

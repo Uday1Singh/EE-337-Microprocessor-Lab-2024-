@@ -1,0 +1,3 @@
+".\Objects\QTWO.obj" 
+TO ".\Objects\QTWO" 
+PRINT(".\Listings\QTWO.m51") RAMSIZE(256) 

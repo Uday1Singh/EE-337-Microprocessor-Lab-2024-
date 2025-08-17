@@ -1,0 +1,203 @@
+C51 COMPILER V9.60.7.0   LAB6_2                                                            02/19/2024 18:42:36 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE LAB6_2
+OBJECT MODULE PLACED IN .\Objects\lab6_2.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE lab6_2.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\la
+                    -b6_2.lst) TABS(2) OBJECT(.\Objects\lab6_2.obj)
+
+line level    source
+
+   1          #include <at89c5131.h>
+   2          
+   3          sbit LED=P0^7;
+   4          
+   5          int i;
+   6          
+   7          void main(void)
+   8          {
+   9   1        TMOD = 0x11;  
+  10   1        while(1)
+  11   1        { 
+  12   2          for (i=20; i>0; i--){ 
+  13   3          TL1 = 0xAF;
+  14   3          TH1 = 0x3C;
+  15   3          TR1 = 1;
+  16   3          // Sa
+  17   3          while (TF1 == 0)//POLLING
+  18   3            {
+  19   4              LED = ~LED;
+  20   4              TL0 = 0xBA;  
+  21   4              TH0 = 0xEF;
+  22   4              TR0 = 1;  
+  23   4              
+  24   4              while(TF0 == 0);  
+  25   4              TR0 = 0;  
+  26   4              TF0 = 0;
+  27   4            }
+  28   3          TR1 = 0;
+  29   3          TF1 = 0;
+  30   3          }
+  31   2          
+  32   2          for (i=30; i>0; i--){
+  33   3          TL1 = 0xAF;
+  34   3          TH1 = 0x3C;
+  35   3          TR1 = 1;
+  36   3          // Re
+  37   3          while (TF1 == 0)
+  38   3            {
+  39   4              LED = ~LED;
+  40   4              TL0 = 0x88;  
+  41   4              TH0 = 0xF1;
+  42   4              TR0 = 1;  
+  43   4              
+  44   4              while(TF0 == 0);  
+  45   4              TR0 = 0;  
+  46   4              TF0 = 0;
+  47   4            }
+  48   3          TR1 = 0;
+  49   3          TF1 = 0;  
+  50   3          }
+  51   2          
+  52   2          for (i=40; i>0; i--){
+  53   3          TL1 = 0xAF;
+  54   3          TH1 = 0x3C;
+C51 COMPILER V9.60.7.0   LAB6_2                                                            02/19/2024 18:42:36 PAGE 2   
+
+  55   3          TR1 = 1;
+  56   3          // Ga
+  57   3          while (TF1 == 0)
+  58   3            {
+  59   4              LED = ~LED;
+  60   4              TL0 = 0xFA;  
+  61   4              TH0 = 0xF2;
+  62   4              TR0 = 1;  
+  63   4              
+  64   4              while(TF0 == 0);  
+  65   4              TR0 = 0;  
+  66   4              TF0 = 0;
+  67   4            }
+  68   3          TR1 = 0;
+  69   3          TF1 = 0;  
+  70   3          }
+  71   2          
+  72   2          for (i=20; i>0; i--){
+  73   3          TL1 = 0xAF;
+  74   3          TH1 = 0x3C;
+  75   3          TR1 = 1;  
+  76   3          // Ma
+  77   3          while (TF1 == 0)
+  78   3            {
+  79   4              LED = ~LED;
+  80   4              TL0 = 0xCB;  
+  81   4              TH0 = 0xF3;
+  82   4              TR0 = 1;  
+  83   4              
+  84   4              while(TF0 == 0);  
+  85   4              TR0 = 0;  
+  86   4              TF0 = 0;
+  87   4            }
+  88   3          TR1 = 0;
+  89   3          TF1 = 0;  
+  90   3          }
+  91   2          
+  92   2          for (i=40; i>0; i--){
+  93   3          TL1 = 0xAF;
+  94   3          TH1 = 0x3C;
+  95   3          TR1 = 1;  
+  96   3          // Pa
+  97   3          while (TF1 == 0)
+  98   3            {
+  99   4              LED = ~LED;
+ 100   4              TL0 = 0x26;  
+ 101   4              TH0 = 0xF5;
+ 102   4              TR0 = 1;  
+ 103   4              
+ 104   4              while(TF0 == 0);  
+ 105   4              TR0 = 0;  
+ 106   4              TF0 = 0;
+ 107   4            }
+ 108   3          TR1 = 0;
+ 109   3          TF1 = 0;
+ 110   3          }
+ 111   2          
+ 112   2          for (i=30; i>0; i--){
+ 113   3          TL1 = 0xAF;
+ 114   3          TH1 = 0x3C;
+ 115   3          TR1 = 1;
+ 116   3          // Dha
+C51 COMPILER V9.60.7.0   LAB6_2                                                            02/19/2024 18:42:36 PAGE 3   
+
+ 117   3          while (TF1 == 0)
+ 118   3            {
+ 119   4              LED = ~LED;
+ 120   4              TL0 = 0x3C;  
+ 121   4              TH0 = 0xF6;
+ 122   4              TR0 = 1;  
+ 123   4              
+ 124   4              while(TF0 == 0);  
+ 125   4              TR0 = 0;  
+ 126   4              TF0 = 0;
+ 127   4            }
+ 128   3          TR1 = 0;
+ 129   3          TF1 = 0;
+ 130   3          }
+ 131   2          
+ 132   2          for (i=40; i>0; i--){
+ 133   3          TL1 = 0xAF;
+ 134   3          TH1 = 0x3C;
+ 135   3          TR1 = 1;
+ 136   3          // Ni
+ 137   3          while (TF1 == 0)
+ 138   3            {
+ 139   4              LED = ~LED;
+ 140   4              TL0 = 0x51;  
+ 141   4              TH0 = 0xF7;
+ 142   4              TR0 = 1;  
+ 143   4              
+ 144   4              while(TF0 == 0);  
+ 145   4              TR0 = 0;  
+ 146   4              TF0 = 0;
+ 147   4            }
+ 148   3          TR1 = 0;
+ 149   3          TF1 = 0;
+ 150   3          }
+ 151   2            
+ 152   2          for (i=20; i>0; i--){
+ 153   3          TL1 = 0xAF;
+ 154   3          TH1 = 0x3C;
+ 155   3          TR1 = 1;
+ 156   3          // Sa (high)
+ 157   3          while (TF1 == 0)
+ 158   3            {
+ 159   4              LED = ~LED;
+ 160   4              TL0 = 0xDC;  
+ 161   4              TH0 = 0xF7;
+ 162   4              TR0 = 1;  
+ 163   4              
+ 164   4              while(TF0 == 0);  
+ 165   4              TR0 = 0;  
+ 166   4              TF0 = 0;
+ 167   4            }
+ 168   3          TR1 = 0;
+ 169   3          TF1 = 0;
+ 170   3          }
+ 171   2        }
+ 172   1      
+ 173   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    447    ----
+   CONSTANT SIZE    =   ----    ----
+C51 COMPILER V9.60.7.0   LAB6_2                                                            02/19/2024 18:42:36 PAGE 4   
+
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      2    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

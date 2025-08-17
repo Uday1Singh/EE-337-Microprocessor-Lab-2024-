@@ -1,0 +1,3 @@
+".\Objects\add8bit.obj" 
+TO ".\Objects\add8bit" 
+PRINT(".\Listings\add8bit.m51") RAMSIZE(256) 
